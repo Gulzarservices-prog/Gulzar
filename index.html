@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="theme-color" content="#070707" />
+  <title>GulzarServices — Premium Subscriptions</title>
+  <meta name="description" content="Netflix, Spotify, Prime Video, Duolingo, Canva, CapCut, ChatGPT Plus. Order via WhatsApp." />
+
+  <link rel="icon" href="assets/logo.png" />
+  <link rel="stylesheet" href="style.css?v=12" />
+</head>
+
+<body>
+  <header class="top">
+    <div class="wrap nav">
+      <div class="brand">
+        <img class="logo" src="assets/logo.png" alt="GulzarServices logo" onerror="this.style.display='none'">
+        <div class="brandTxt">
+          <div class="brandName">GulzarServices</div>
+          <div class="brandSub">No registration • Order via WhatsApp</div>
+        </div>
+      </div>
+
+      <!-- 🎵 NOW PLAYING -->
+      <div class="player" id="playerUI" aria-label="Music player">
+        <div class="track">
+          <div class="trackTitle" id="trackTitle">Mutlu Bir Son</div>
+          <div class="trackSub" id="trackSub">Adil Kulalı</div>
+        </div>
+
+        <button class="pBtn" id="prevBtn" type="button" aria-label="Previous">⟨⟨</button>
+        <button class="pBtn main" id="playBtn" type="button" aria-label="Play/Pause">▶️</button>
+        <button class="pBtn" id="nextBtn" type="button" aria-label="Next">⟩⟩</button>
+
+        <div class="count" id="trackCount">1/1</div>
+      </div>
+
+      <audio id="bgAudio" preload="none"></audio>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="heroIn">
+        <div>
+          <h1 class="heroTitle">Choose premium → Tap “Order” → Message on WhatsApp</h1>
+          <p class="heroHint">Netflix • Spotify • Prime Video • Duolingo • Canva • CapCut • ChatGPT</p>
+        </div>
+
+        <input id="q" class="search" placeholder="Search: netflix, music, video edit, ai..." />
+      </div>
+
+      <div id="tabs" class="tabs"></div>
+    </section>
+
+    <section id="grid" class="grid"></section>
+  </main>
+
+  <!-- MODAL -->
+  <div class="modal" id="modal" aria-hidden="true">
+    <div class="modalCard" role="dialog" aria-modal="true">
+      <button class="close" id="closeModal" aria-label="Close">✕</button>
+
+      <div class="mTop">
+        <img id="mImg" class="mImg" alt="" />
+        <div class="mTxt">
+          <div id="mTitle" class="mTitle"></div>
+          <div id="mDesc" class="mDesc"></div>
+          <div id="mInfoBox" class="mInfoBox"></div>
+        </div>
+      </div>
+
+      <div class="mPlansTitle">Choose duration:</div>
+      <div class="mPlans" id="mPlans"></div>
+
+      <div class="mBottom">
+        <div class="mInfo" id="mInfo"></div>
+        <div class="mForm" id="mForm"></div>
+        <div class="mSmall">After choosing a duration (if needed), enter details and send on WhatsApp.</div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="wrap footIn">
+      <div class="tiny">©️ 2026 GulzarServices — All rights reserved</div>
+      <div class="tiny">Built by GulzarServices</div>
+    </div>
+  </footer>
+
+  <!-- ✅ AI CHAT (optional — keep only if app-ai.js exists) -->
+  <button id="aiFab" class="chatFab" type="button" aria-label="Chat">💬</button>
+
+  <div id="aiBox" class="chatBox" aria-hidden="true">
+    <div class="chatHead">
+      <div>
+        <div class="chatTitle">GulzarServices AI</div>
+        <div class="chatSub">Type your question — I’ll help</div>
+      </div>
+      <button id="aiClose" class="chatClose" type="button" aria-label="Close">✕</button>
+    </div>
+
+    <div id="aiMsgs" class="chatMsgs">
+      <div class="msg bot">Hi! GulzarServices AI is here 😃 Ask me anything.</div>
+      <div class="msg hint">Note: There is no payment system on the website. When you order, you’ll be redirected to WhatsApp.</div>
+    </div>
+
+    <div class="chatInput">
+      <input id="aiText" class="chatText" type="text" placeholder="Example: I want to buy Netflix" />
+      <button id="aiSend" class="chatSend" type="button">Send</button>
+    </div>
+  </div>
+
+  <!-- ✅ Scripts -->
+  <script src="snow.js"></script>
+  <script src="app.js?v=12"></script>
+  <!-- remove this line if you don't have app-ai.js -->
+  <script src="app-ai.js?v=1"></script>
+</body>
+</html>
