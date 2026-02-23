@@ -1,60 +1,104 @@
-// snow.js — lightweight snow effect (FINAL)
+// Premium Snow Effect
 
 (function () {
-  const canvas = document.createElement("canvas");
-  const ctx = canvas.getContext("2d");
 
-  canvas.id = "snowCanvas";
-  document.body.appendChild(canvas);
+const canvas = document.createElement("canvas");
+const ctx = canvas.getContext("2d");
 
-  let w = 0, h = 0, dpr = 1;
+canvas.id = "snowCanvas";
+document.body.appendChild(canvas);
 
-  function resize() {
-    dpr = Math.max(1, Math.min(2, window.devicePixelRatio || 1));
-    w = Math.floor(window.innerWidth * dpr);
-    h = Math.floor(window.innerHeight * dpr);
-    canvas.width = w;
-    canvas.height = h;
-  }
+let w, h, dpr;
+let wind = 0;
 
-  window.addEventListener("resize", resize, { passive: true });
-  resize();
+function resize(){
+dpr = Math.min(window.devicePixelRatio || 1, 2);
 
-  const COUNT = 140;
-  const WIND = 0.20 * dpr;
-  const flakes = Array.from({ length: COUNT }, () => makeFlake(true));
+w = window.innerWidth * dpr;
+h = window.innerHeight * dpr;
 
-  function makeFlake(randomY) {
-    return {
-      x: Math.random() * w,
-      y: randomY ? Math.random() * h : -20 * dpr,
-      r: (Math.random() * 2.2 + 0.8) * dpr,
-      vx: (Math.random() * 0.6 - 0.3) * dpr,
-      vy: (Math.random() * 1.3 + 0.8) * dpr,
-      a: Math.random() * Math.PI * 2,
-    };
-  }
+canvas.width = w;
+canvas.height = h;
+}
 
-  function tick() {
-    ctx.clearRect(0, 0, w, h);
-    ctx.fillStyle = "rgba(255,255,255,0.75)";
+window.addEventListener("resize", resize);
+resize();
 
-    for (const f of flakes) {
-      f.a += 0.01;
-      f.x += f.vx + Math.sin(f.a) * WIND;
-      f.y += f.vy;
+const mobile = window.innerWidth < 768;
 
-      if (f.y > h + 10 * dpr) Object.assign(f, makeFlake(false));
-      if (f.x < -20 * dpr) f.x = w + 20 * dpr;
-      if (f.x > w + 20 * dpr) f.x = -20 * dpr;
+const COUNT = mobile ? 80 : 160;
 
-      ctx.beginPath();
-      ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-      ctx.fill();
-    }
+const flakes = [];
 
-    requestAnimationFrame(tick);
-  }
+for(let i=0;i<COUNT;i++){
+flakes.push(makeFlake(true));
+}
 
-  setTimeout(() => requestAnimationFrame(tick), 60);
+function makeFlake(randomY){
+
+const size = Math.random()*3 + 0.5;
+
+return{
+x: Math.random()*w,
+y: randomY ? Math.random()*h : -20,
+r: size * dpr,
+vx: (Math.random()*0.6 - 0.3) * dpr,
+vy: (Math.random()*1.5 + 0.6) * dpr,
+depth: Math.random(),
+a: Math.random()*Math.PI*2
+}
+
+}
+
+document.addEventListener("mousemove",(e)=>{
+const percent = e.clientX / window.innerWidth;
+wind = (percent - .5) * 1.5;
+});
+
+function drawFlake(f){
+
+ctx.beginPath();
+ctx.arc(f.x, f.y, f.r, 0, Math.PI*2);
+
+ctx.shadowBlur = 8;
+ctx.shadowColor = "white";
+
+ctx.fillStyle = "rgba(255,255,255,0.9)";
+ctx.fill();
+
+}
+
+function update(f){
+
+f.a += .01;
+
+f.x += f.vx + Math.sin(f.a)*0.4 + wind;
+f.y += f.vy * (0.6 + f.depth);
+
+if(f.y > h + 20){
+Object.assign(f, makeFlake(false));
+}
+
+if(f.x > w+20) f.x = -20;
+if(f.x < -20) f.x = w+20;
+
+}
+
+function tick(){
+
+ctx.clearRect(0,0,w,h);
+
+for(const f of flakes){
+
+update(f);
+drawFlake(f);
+
+}
+
+requestAnimationFrame(tick);
+
+}
+
+tick();
+
 })();
